@@ -3,7 +3,7 @@ from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from app.core.deps import require_admin
+from app.core.security import require_admin
 from app.database import get_db
 from app.models import Category
 from app.routers.auth import read_current_user

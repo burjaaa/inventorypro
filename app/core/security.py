@@ -1,10 +1,10 @@
 from datetime import datetime, timedelta, timezone
 import os
 
-import bcrypt 
+import bcrypt  # type: ignore
 from fastapi import Depends, HTTPException, status
 from fastapi.security import OAuth2PasswordBearer
-import jwt
+import jwt # type: ignore
 from sqlalchemy.orm import Session
 
 from app.database import get_db

@@ -1,11 +1,17 @@
-from fastapi import Depends, HTTPException, status
+from app.core.security import (
+    get_current_active_user,
+    get_current_user,
+    require_admin,
+    require_manager_or_above,
+    require_roles,
+    require_staff_or_above,
+)
 
-from app.routers.auth import read_current_user
-
-def require_admin(current_user=Depends(read_current_user)):
-    if getattr(current_user, 'role', None) != "admin":
-        raise HTTPException(
-            status_code=status.HTTP_403_FORBIDDEN,
-            detail="admin required"
-        )
-    return current_user
+__all__ = [
+    "get_current_user",
+    "get_current_active_user",
+    "require_roles",
+    "require_staff_or_above",
+    "require_manager_or_above",
+    "require_admin",
+]
